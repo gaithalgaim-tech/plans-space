@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#F7F5F0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="مساحتي" />
+  <title>مساحتي الشخصية — خططي ومهامي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-soft: #EFECE6;
+      --primary: #5B7B6F;
+      --primary-hover: #4A665C;
+      --primary-light: #E8F0EC;
+      --accent: #C88A55;
+      --accent-light: #F9EFE6;
+      --text: #2D312E;
+      --text-muted: #6E7570;
+      --border: #E4E0D8;
+      --danger: #C95B5B;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(45, 49, 46, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .backup-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-ghost:hover {
+      background: var(--border);
+    }
+
+    .nav-container {
+      max-width: 960px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(91, 123, 111, 0.2);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 18px auto;
+      padding: 0 16px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 11px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .item-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      transition: 0.2s;
+    }
+
+    .item-card.completed {
+      opacity: 0.65;
+      background: var(--surface-soft);
+    }
+
+    .item-card.completed .item-title {
+      text-decoration: line-through;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .item-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .badge.upcoming {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      background: var(--surface-soft);
+      border: none;
+      padding: 7px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .icon-btn.delete {
+      color: var(--danger);
+    }
+
+    .icon-btn:hover {
+      filter: brightness(0.95);
+    }
+
+    .progress-wrap {
+      margin-top: 10px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 6px 0;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .note-text {
+      white-space: pre-wrap;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .item-card {
+        flex-direction: column;
+      }
+      .item-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>مساحتي الشخصية</h1>
+        <p id="todayDate">يوم هادئ ومنظم</p>
+      </div>
+      <div class="backup-actions">
+        <button class="btn-ghost" onclick="exportData()">حفظ نسخة</button>
+        <button class="btn-ghost" onclick="document.getElementById('importFile').click()">استعادة</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)" />
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-container">
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="switchTab('plans', this)">الخطط</button>
+      <button class="tab-btn" onclick="switchTab('tasks', this)">المهام اليومية</button>
+      <button class="tab-btn" onclick="switchTab('challenges', this)">التحديات</button>
+      <button class="tab-btn" onclick="switchTab('sessions', this)">المواعيد والجلسات</button>
+      <button class="tab-btn" onclick="switchTab('notes', this)">الملاحظات</button>
+    </nav>
+  </div>
+
+  <main>
+    <section id="plans" class="section active">
+      <div class="card">
+        <div class="card-title">إضافة خطة جديدة</div>
+        <div class="form-grid">
+          <input type="text" id="planTitle" placeholder="عنوان الخطة (مثال: خطة شهر ديسمبر)" />
+          <select id="planType">
+            <option value="خطة شهرية">خطة شهرية</option>
+            <option value="خطة أسبوعية">خطة أسبوعية</option>
+            <option value="هدف عام">هدف عام</option>
+          </select>
+          <input type="text" id="planGoal" placeholder="الهدف الأساسي أو الخطوة الأولى" />
+        </div>
+        <button class="btn-primary" onclick="addPlan()">إضافة الخطة</button>
+      </div>
+      <div id="plansList" class="item-list"></div>
+    </section>
+
+    <section id="tasks" class="section">
+      <div class="card">
+        <div class="card-title">إضافة مهمة جديدة</div>
+        <div class="form-grid">
+          <input type="text" id="taskTitle" placeholder="اكتبي المهمة هنا..." onkeypress="if(event.key==='Enter') addTask()" />
+          <select id="taskPriority">
+            <option value="أولوية عادية">أولوية عادية</option>
+            <option value="مهم اليوم">مهم اليوم</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="addTask()">إضافة المهمة</button>
+      </div>
+      <div id="tasksList" class="item-list"></div>
+    </section>
+
+    <section id="challenges" class="section">
+      <div class="card">
+        <div class="card-title">إضافة تحدٍ جديد</div>
+        <div class="form-grid">
+          <input type="text" id="challengeTitle" placeholder="اسم التحدي (مثال: تحدي القراءة أو الإنجاز)" />
+          <input type="number" id="challengeTarget" placeholder="عدد الأيام أو الخطوات (مثال: 30)" min="1" />
+        </div>
+        <button class="btn-primary" onclick="addChallenge()">بدء التحدي</button>
+      </div>
+      <div id="challengesList" class="item-list"></div>
+    </section>
+
+    <section id="sessions" class="section">
+      <div class="card">
+        <div class="card-title">إضافة موعد أو جلسة</div>
+        <div class="form-grid">
+          <input type="text" id="sessionTitle" placeholder="عنوان الجلسة أو الموعد" />
+          <input type="date" id="sessionDate" />
+          <input type="time" id="sessionTime" />
+          <input type="text" id="sessionNote" placeholder="رابط الجلسة أو ملاحظة قصيرة" />
+        </div>
+        <button class="btn-primary" onclick="addSession()">حفظ الموعد</button>
+      </div>
+      <div id="sessionsList" class="item-list"></div>
+    </section>
+
+    <section id="notes" class="section">
+      <div class="card">
+        <div class="card-title">ملاحظة أو فكرة سريعة</div>
+        <textarea id="noteContent" placeholder="اكتبي أفكارك، مسوداتك، أو روابطك المهمة هنا..."></textarea>
+        <div style="margin-top: 12px;">
+          <button class="btn-primary" onclick="addNote()">حفظ الملاحظة</button>
+        </div>
+      </div>
+      <div id="notesList" class="notes-grid"></div>
+    </section>
+  </main>
+
+  <script>
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('todayDate').textContent = new Date().toLocaleDateString('ar-SA', options);
+
+    let appData = JSON.parse(localStorage.getItem('myPersonalSpace_v1')) || {
+      plans: [],
+      tasks: [],
+      challenges: [],
+      sessions: [],
+      notes: []
+    };
+
+    function saveData() {
+      localStorage.setItem('myPersonalSpace_v1', JSON.stringify(appData));
+      renderAll();
+    }
+
+    function switchTab(sectionId, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function addPlan() {
+      const title = document.getElementById('planTitle').value.trim();
+      const type = document.getElementById('planType').value;
+      const goal = document.getElementById('planGoal').value.trim();
+      if (!title) return;
+      appData.plans.unshift({ id: Date.now(), title, type, goal, done: false });
+      document.getElementById('planTitle').value = '';
+      document.getElementById('planGoal').value = '';
+      saveData();
+    }
+
+    function togglePlan(id) {
+      const item = appData.plans.find(p => p.id === id);
+      if (item) item.done = !item.done;
+      saveData();
+    }
+
+    function deletePlan(id) {
+      appData.plans = appData.plans.filter(p => p.id !== id);
+      saveData();
+    }
+
+    function addTask() {
+      const title = document.getElementById('taskTitle').value.trim();
+      const priority = document.getElementById('taskPriority').value;
+      if (!title) return;
+      appData.tasks.unshift({ id: Date.now(), title, priority, done: false });
+      document.getElementById('taskTitle').value = '';
+      saveData();
+    }
+
+    function toggleTask(id) {
+      const item = appData.tasks.find(t => t.id === id);
+      if (item) item.done = !item.done;
+      saveData();
+    }
+
+    function deleteTask(id) {
+      appData.tasks = appData.tasks.filter(t => t.id !== id);
+      saveData();
+    }
+
+    function addChallenge() {
+      const title = document.getElementById('challengeTitle').value.trim();
+      const target = parseInt(document.getElementById('challengeTarget').value) || 30;
+      if (!title) return;
+      appData.challenges.unshift({ id: Date.now(), title, target, current: 0 });
+      document.getElementById('challengeTitle').value = '';
+      document.getElementById('challengeTarget').value = '';
+      saveData();
+    }
+
+    function stepChallenge(id, delta) {
+      const item = appData.challenges.find(c => c.id === id);
+      if (!item) return;
+      item.current = Math.max(0, Math.min(item.target, item.current + delta));
+      saveData();
+    }
+
+    function deleteChallenge(id) {
+      appData.challenges = appData.challenges.filter(c => c.id !== id);
+      saveData();
+    }
+
+    function addSession() {
+      const title = document.getElementById('sessionTitle').value.trim();
+      const date = document.getElementById('sessionDate').value;
+      const time = document.getElementById('sessionTime').value;
+      const note = document.getElementById('sessionNote').value.trim();
+      if (!title) return;
+      appData.sessions.push({ id: Date.now(), title, date, time, note });
+      appData.sessions.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+      document.getElementById('sessionTitle').value = '';
+      document.getElementById('sessionDate').value = '';
+      document.getElementById('sessionTime').value = '';
+      document.getElementById('sessionNote').value = '';
+      saveData();
+    }
+
+    function deleteSession(id) {
+      appData.sessions = appData.sessions.filter(s => s.id !== id);
+      saveData();
+    }
+
+    function addNote() {
+      const content = document.getElementById('noteContent').value.trim();
+      if (!content) return;
+      appData.notes.unshift({
+        id: Date.now(),
+        content,
+        date: new Date().toLocaleDateString('ar-SA')
+      });
+      document.getElementById('noteContent').value = '';
+      saveData();
+    }
+
+    function deleteNote(id) {
+      appData.notes = appData.notes.filter(n => n.id !== id);
+      saveData();
+    }
+
+    function renderAll() {
+      const plansEl = document.getElementById('plansList');
+      plansEl.innerHTML = appData.plans.length ? appData.plans.map(p => `
+        <div class="item-card ${p.done ? 'completed' : ''}">
+          <div class="item-info">
+            <div class="item-title">${escapeHtml(p.title)}</div>
+            <div class="item-meta">
+              <span class="badge">${escapeHtml(p.type)}</span>
+              ${p.goal ? `<span>الهدف: ${escapeHtml(p.goal)}</span>` : ''}
+            </div>
+          </div>
+          <div class="item-actions">
+            <button class="icon-btn" onclick="togglePlan(${p.id})">${p.done ? 'تراجع' : 'تم الإنجاز'}</button>
+            <button class="icon-btn delete" onclick="deletePlan(${p.id})">حذف</button>
+          </div>
+        </div>
+      `).join('') : '<div class="empty-state">لا توجد خطط مضافة بعد. ابدئي بإضافة خطتك الأولى بالأعلى.</div>';
+
+      const tasksEl = document.getElementById('tasksList');
+      tasksEl.innerHTML = appData.tasks.length ? appData.tasks.map(t => `
+        <div class="item-card ${t.done ? 'completed' : ''}">
+          <div class="item-info">
+            <div class="item-title">${escapeHtml(t.title)}</div>
+            <div class="item-meta">
+              <span class="badge ${t.priority === 'مهم اليوم' ? 'upcoming' : ''}">${escapeHtml(t.priority)}</span>
+            </div>
+          </div>
+          <div class="item-actions">
+            <button class="icon-btn" onclick="toggleTask(${t.id})">${t.done ? 'إعادة' : 'مُنجز ✓'}</button>
+            <button class="icon-btn delete" onclick="deleteTask(${t.id})">حذف</button>
+          </div>
+        </div>
+      `).join('') : '<div class="empty-state">قائمة مهامك فارغة حالياً.</div>';
+
+      const challengesEl = document.getElementById('challengesList');
+      challengesEl.innerHTML = appData.challenges.length ? appData.challenges.map(c => {
+        const pct = Math.round((c.current / c.target) * 100);
+        return `
+        <div class="item-card">
+          <div class="item-info">
+            <div class="item-title">${escapeHtml(c.title)}</div>
+            <div class="item-meta">الإنجاز: ${c.current} من ${c.target} (${pct}%)</div>
+            <div class="progress-wrap">
+              <div class="progress-bar-bg">
+                <div class="progress-bar-fill" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="item-actions">
+            <button class="icon-btn" onclick="stepChallenge(${c.id}, -1)">-</button>
+            <button class="icon-btn" onclick="stepChallenge(${c.id}, 1)">+ خطوة</button>
+            <button class="icon-btn delete" onclick="deleteChallenge(${c.id})">حذف</button>
+          </div>
+        </div>
+      `}).join('') : '<div class="empty-state">لا توجد تحديات نشطة حالياً.</div>';
+
+      const sessionsEl = document.getElementById('sessionsList');
+      const todayStr = new Date().toISOString().split('T')[0];
+      sessionsEl.innerHTML = appData.sessions.length ? appData.sessions.map(s => {
+        const isToday = s.date === todayStr;
+        return `
+        <div class="item-card">
+          <div class="item-info">
+            <div class="item-title">${escapeHtml(s.title)}</div>
+            <div class="item-meta">
+              ${isToday ? '<span class="badge upcoming">اليوم</span>' : ''}
+              ${s.date ? `<span>📅 ${escapeHtml(s.date)}</span>` : ''}
+              ${s.time ? `<span>⏰ ${escapeHtml(s.time)}</span>` : ''}
+              ${s.note ? `<span>📝 ${escapeHtml(s.note)}</span>` : ''}
+            </div>
+          </div>
+          <div class="item-actions">
+            <button class="icon-btn delete" onclick="deleteSession(${s.id})">حذف</button>
+          </div>
+        </div>
+      `}).join('') : '<div class="empty-state">لا توجد مواعيد أو جلسات مسجلة.</div>';
+
+      const notesEl = document.getElementById('notesList');
+      notesEl.innerHTML = appData.notes.length ? appData.notes.map(n => `
+        <div class="note-card">
+          <div class="note-text">${escapeHtml(n.content)}</div>
+          <div class="item-meta" style="justify-content: space-between; border-top: 1px solid var(--border); padding-top: 10px;">
+            <span>${n.date}</span>
+            <button class="icon-btn delete" onclick="deleteNote(${n.id})">حذف</button>
+          </div>
+        </div>
+      `).join('') : '<div class="empty-state" style="grid-column: 1/-1;">مساحتك جاهزة لتدوين أي فكرة أو ملاحظة.</div>';
+    }
+
+    function exportData() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+      const a = document.createElement('a');
+      a.setAttribute("href", dataStr);
+      a.setAttribute("download", "نسخة-مساحتي-الشخصية.json");
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && typeof imported === 'object') {
+            appData = {
+              plans: imported.plans || [],
+              tasks: imported.tasks || [],
+              challenges: imported.challenges || [],
+              sessions: imported.sessions || [],
+              notes: imported.notes || []
+            };
+            saveData();
+            alert('تمت استعادة بياناتك بنجاح!');
+          }
+        } catch (err) {
+          alert('تعذرت قراءة الملف، تأكدي أنه ملف نسخة احتياطية صحيح.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

@@ -94,9 +94,36 @@
       background: var(--border);
     }
 
-    .nav-container {
+    .banner-wrap {
       max-width: 960px;
       margin: 18px auto 0;
+      padding: 0 16px;
+    }
+
+    .space-banner-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .space-banner-img {
+      display: block;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      max-height: 340px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .nav-container {
+      max-width: 960px;
+      margin: 14px auto 0;
       padding: 0 16px;
     }
 
@@ -359,6 +386,9 @@
         flex-direction: column;
         align-items: flex-start;
       }
+      .space-banner-img {
+        max-height: 240px;
+      }
       .item-card {
         flex-direction: column;
       }
@@ -384,6 +414,12 @@
       </div>
     </div>
   </header>
+
+  <div class="banner-wrap">
+    <div class="space-banner-card">
+      <img src="ريفة عنابي.png" alt="صورة المساحة الشخصية" class="space-banner-img" />
+    </div>
+  </div>
 
   <div class="nav-container">
     <nav class="tabs">
